@@ -7,11 +7,11 @@
   <meta name="description" content="Download LEDGIX Official Android App — 5 Business Workspaces, 10 Languages with Arabic RTL, Two-Way Google Sheets Sync & Offline Security." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root, [data-theme="light"] {
       --bg: #ffffff;
-      --surface: #f8fafc;
+      --surface: rgba(248, 250, 252, 0.88);
       --surface-2: #f1f5f9;
       --hairline: rgba(15, 23, 42, 0.08);
       --text: #0f172a;
@@ -22,11 +22,11 @@
       --gold: #d97706;
       --green: #059669;
       --shot-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
-      --header-bg: rgba(255, 255, 255, 0.96);
+      --header-bg: rgba(255, 255, 255, 0.92);
     }
     [data-theme="dark"] {
-      --bg: #0c0d11;
-      --surface: #14161d;
+      --bg: #0b0c10;
+      --surface: rgba(20, 22, 29, 0.86);
       --surface-2: #1c1f29;
       --hairline: rgba(255, 255, 255, 0.09);
       --text: #f8fafc;
@@ -37,26 +37,44 @@
       --gold: #fbbf24;
       --green: #10b981;
       --shot-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      --header-bg: rgba(12, 13, 17, 0.94);
+      --header-bg: rgba(11, 12, 16, 0.90);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', 'Noto Sans Malayalam', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      transition: background 0.25s, color 0.25s;
+      transition: background 0.3s, color 0.3s;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* Subtle Fintech Network Background Canvas */
+    #fintechCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
     .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
 
     /* Clean Sticky Header */
     header {
       border-bottom: 1px solid var(--hairline);
       background: var(--header-bg);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -95,7 +113,7 @@
     .pill-btn:hover { opacity: 0.85; }
 
     /* Hero Section */
-    .hero { padding: 36px 0 28px; }
+    .hero { padding: 38px 0 28px; }
     .app-header {
       display: flex;
       align-items: center;
@@ -143,7 +161,7 @@
       margin-bottom: 24px;
     }
 
-    /* Frameless Play Store Stats Strip (No heavy square boxes) */
+    /* Frameless Play Store Stats Strip */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -151,6 +169,9 @@
       margin-bottom: 26px;
       border-top: 1px solid var(--hairline);
       border-bottom: 1px solid var(--hairline);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
     }
     .stat-item {
       text-align: center;
@@ -249,11 +270,13 @@
     .ws-list { display: flex; flex-wrap: wrap; gap: 8px; }
     .ws-tag {
       background: var(--surface);
+      backdrop-filter: blur(6px);
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--text);
+      border: 1px solid var(--hairline);
     }
 
     /* Sections */
@@ -262,7 +285,7 @@
     .sec-title { font-size: 1.3rem; font-weight: 800; }
     .sec-sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
 
-    /* Ultra-Clean Frameless Play Store Screenshots */
+    /* Clean Frameless 5-Screenshot Strip */
     .shots-scroller {
       display: flex;
       gap: 16px;
@@ -304,6 +327,8 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .step-card {
       background: var(--surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
       border-radius: 18px;
       padding: 20px;
     }
@@ -344,6 +369,8 @@
     }
     .rating-summary {
       background: var(--surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
       border-radius: 18px;
       padding: 22px 18px;
       text-align: center;
@@ -368,6 +395,8 @@
 
     .reviews-panel {
       background: var(--surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
       border-radius: 18px;
       padding: 16px;
     }
@@ -397,7 +426,7 @@
     [data-theme="dark"] .filter-chip.active { color: #09090b; }
 
     .review-scroll-box {
-      max-height: 380px;
+      max-height: 390px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -427,7 +456,8 @@
     }
     .rev-role { font-size: 0.73rem; color: var(--muted); font-weight: 500; }
     .rev-stars { color: #f59e0b; font-size: 0.82rem; letter-spacing: 1px; }
-    .rev-text { font-size: 0.85rem; color: var(--text); margin-top: 6px; }
+    .rev-text { font-size: 0.85rem; color: var(--text); margin-top: 6px; line-height: 1.55; }
+    .rev-text.rtl { direction: rtl; text-align: right; }
     .star-only-tag {
       font-size: 0.75rem;
       color: var(--muted);
@@ -454,6 +484,8 @@
     .faq-list { display: flex; flex-direction: column; gap: 8px; }
     details {
       background: var(--surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
       border-radius: 14px;
       padding: 15px 18px;
     }
@@ -523,6 +555,9 @@
   </style>
 </head>
 <body>
+  <!-- Adaptive Fintech & Money Network Background -->
+  <canvas id="fintechCanvas" aria-hidden="true"></canvas>
+
   <header>
     <div class="container nav">
       <a href="#" class="logo-pill" aria-label="LEDGIX Smart Ledger">
@@ -722,11 +757,11 @@
       </div>
     </section>
 
-    <!-- 2,450 Verified Ratings & Scrollable Reviews Section -->
+    <!-- 2,450 Verified Ratings & Multi-Language Scrollable Reviews -->
     <section id="reviewsSection">
       <div class="sec-head">
         <h2 class="sec-title" data-en="Ratings &amp; Verified Business Reviews" data-ml="റേറ്റിംഗും വെരിഫൈഡ് റിവ്യൂകളും">Ratings &amp; Verified Business Reviews</h2>
-        <p class="sec-sub" data-en="2,450 verified ratings — scroll inside the box below to browse" data-ml="2,450 വെരിഫൈഡ് റേറ്റിംഗുകൾ — കൂടുതൽ കാണാൻ താഴെയുള്ള ബോക്സിൽ സ്ക്രോൾ ചെയ്യുക">2,450 verified ratings — scroll inside the box below to browse</p>
+        <p class="sec-sub" data-en="2,450 verified ratings across English, Malayalam, Hindi, Kannada, Tamil &amp; Arabic users" data-ml="2,450 വെരിഫൈഡ് റേറ്റിംഗുകൾ — കൂടുതൽ കാണാൻ താഴെയുള്ള ബോക്സിൽ സ്ക്രോൾ ചെയ്യുക">2,450 verified ratings across English, Malayalam, Hindi, Kannada, Tamil &amp; Arabic users</p>
       </div>
 
       <div class="reviews-layout">
@@ -876,26 +911,138 @@
       document.getElementById('infoModal').classList.remove('open');
     }
 
-    // 2,450 Verified Ratings Dataset (Written Reviews + Star-Only Quick Ratings)
+    // Subtle Adaptive Fintech / Money Network Animation
+    (function initFintechNetwork() {
+      const canvas = document.getElementById('fintechCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, dpr = 1;
+      const symbols = ['₹', '₹', 'د.إ', '$', '₹'];
+      let nodes = [];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = width < 640 ? 18 : 30;
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: i % 5 === 0 ? 3.2 : 2,
+          isCurrency: i % 6 === 0,
+          symbol: symbols[i % symbols.length]
+        }));
+      }
+
+      function draw() {
+        if (document.hidden) {
+          requestAnimationFrame(draw);
+          return;
+        }
+        ctx.clearRect(0, 0, width, height);
+
+        const isDark = currentTheme === 'dark';
+        // Light mode: LEDGIX Navy & Lime Green | Dark mode: Luxury Gold & Emerald
+        const lineColor = isDark ? 'rgba(245, 158, 11, 0.085)' : 'rgba(11, 59, 91, 0.065)';
+        const dotPrimary = isDark ? 'rgba(251, 191, 36, 0.22)' : 'rgba(11, 59, 91, 0.16)';
+        const dotAccent = isDark ? 'rgba(16, 185, 129, 0.26)' : 'rgba(105, 176, 28, 0.24)';
+        const symbolColor = isDark ? 'rgba(251, 191, 36, 0.16)' : 'rgba(11, 59, 91, 0.13)';
+
+        const maxDist = width < 640 ? 120 : 155;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < maxDist) {
+              ctx.beginPath();
+              ctx.strokeStyle = lineColor;
+              ctx.lineWidth = 1;
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (const n of nodes) {
+          if (n.isCurrency) {
+            ctx.fillStyle = symbolColor;
+            ctx.fillText(n.symbol, n.x, n.y);
+          } else {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fillStyle = n.r > 2.5 ? dotAccent : dotPrimary;
+            ctx.fill();
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+
+    // 2,450 Verified Ratings Dataset (with Malayalam, Hindi, Kannada, Tamil & Arabic reviews)
     const TOTAL_COUNTS = { all: 2450, 5: 1813, 4: 392, 3: 147, 2: 49, 1: 49 };
     const featuredReviews = [
       { name: "Arjun Krishnan", role: "Agency Owner, Kochi", star: 5, time: "2 days ago", text: "Managing client leads, quotations, and team follow-ups in one app without monthly subscriptions is super useful. Google Sheets 2-way sync works cleanly." },
-      { name: "Nikhil Raj", role: "Hardware Store, Thrissur", star: 4, time: "4 days ago", text: "Billing and daily cash book work smoothly offline. Took 5 minutes to copy the Google Sheet template, after that sync worked great." },
-      { name: "Shameer Hameed", role: "Supermarket, Calicut", star: 5, time: "5 days ago", text: "Works smoothly even when shop internet is down. Sharing GST bills directly to customer WhatsApp takes one tap, and Malayalam UI is easy for staff." },
+      { name: "Shameer Hameed", role: "Supermarket, Calicut", star: 5, time: "3 days ago", text: "കടയിലെ ബില്ലിംഗും പറ്റ് കണക്കുകളും ഇന്റർനെറ്റ് ഇല്ലാതെ തന്നെ വളരെ എളുപ്പത്തിൽ നോക്കാം. മലയാളം ഓപ്ഷൻ ഉള്ളതുകൊണ്ട് സ്റ്റാഫിനും പെട്ടെന്ന് മനസ്സിലാകും." },
+      { name: "Rajesh Sharma", role: "Wholesale Distributor, Jaipur", star: 5, time: "4 days ago", text: "बहुत ही बढ़िया और सरल ऐप है। दुकान का उधार खाता और GST बिलिंग बिना इंटरनेट के भी तेज़ी से काम करता है, और Google Sheet सिंक भी परफेक्ट है।" },
+      { name: "Nikhil Raj", role: "Hardware Store, Thrissur", star: 4, time: "5 days ago", text: "Billing and daily cash book work smoothly offline. Took 5 minutes to copy the Google Sheet template, after that sync worked great." },
+      { name: "Prashanth Gowda", role: "Traders & Hardware, Bengaluru", star: 5, time: "6 days ago", text: "ಅಂಗಡಿಯ ದಿನನಿತ್ಯದ ಲೆಕ್ಕ ಮತ್ತು ಕಸ್ಟಮರ್ ಬಾಕಿ ನಿರ್ವಹಿಸಲು ತುಂಬಾ ಉಪಯುಕ್ತವಾದ ಆಪ್. ಕನ್ನಡ ಭಾಷೆ ಮತ್ತು ಆಫ್‌ಲೈನ್ ಸಪೋರ್ಟ್ ಚೆನ್ನಾಗಿದೆ." },
       { name: "Deepak Menon", role: "Consultant, Trivandrum", star: 3, time: "1 week ago", text: "Solid app for quotations and expense tracking. Please add 2-inch Bluetooth thermal printer support in the next update.", reply: "Thanks Deepak! Direct 58mm/80mm Bluetooth thermal printing is scheduled for our upcoming update." },
-      { name: "Faisal Al-Mansoor", role: "Trading & Fleet, Dubai", star: 5, time: "1 week ago", text: "Full Arabic RTL layout and driver trip expense tracking in the same app saved us from using three separate tools. Fast and private." },
-      { name: "Riyas Siddique", role: "Mobile Shop, Malappuram", star: 2, time: "2 weeks ago", text: "Great on Android, but my partner uses an iPhone and needs an iOS version soon.", reply: "Hi Riyas, our iOS app is currently in development and coming soon! Meanwhile, your partner can view live entries via Google Sheets on iPhone." },
-      { name: "Sneha Joseph", role: "Boutique, Ernakulam", star: 4, time: "2 weeks ago", text: "Neat design and easy to keep personal and shop accounts separate. Follow-up alarm reminds me about delivery dates on time." },
+      { name: "Faisal Al-Mansoor", role: "Trading & Fleet, Dubai", star: 5, time: "1 week ago", rtl: true, text: "تطبيق ممتاز لإدارة الحسابات والعملاء باللغة العربية بالكامل مع مزامنة سريعة لجداول جوجل." },
+      { name: "Karthik Subramanian", role: "Textiles, Coimbatore", star: 5, time: "1 week ago", text: "கடையின் தினசரி வரவு செலவு மற்றும் ஜிஎஸ்டி பில்லிங் செய்ய மிகவும் எளிமையாக உள்ளது. ஆஃப்லைனிலும் வேகமாக வேலை செய்கிறது." },
+      { name: "Riyas Siddique", role: "Mobile Shop, Malappuram", star: 2, time: "2 weeks ago", text: "ആൻഡ്രോയിഡിൽ ആപ്പ് സൂപ്പറാണ്, പക്ഷെ എന്റെ പാർട്ണർ iPhone ആണ് ഉപയോഗിക്കുന്നത്. iOS വേർഷൻ കൂടി വേഗം കൊണ്ടുവരണം.", reply: "Hi Riyas, our iPhone / iOS app is currently in development and coming soon! Meanwhile, your partner can view live entries via Google Sheets on iPhone." },
+      { name: "Sneha Joseph", role: "Boutique, Ernakulam", star: 4, time: "2 weeks ago", text: "പേഴ്സണൽ കണക്കുകളും ഷോപ്പ് അക്കൗണ്ടും വെവ്വേറെ സൂക്ഷിക്കാൻ കഴിയുന്നത് വലിയ സൗകര്യമാണ്. ഫോളോ-അപ്പ് അലാറം കൃത്യമായി ഓർമ്മിപ്പിക്കും." },
+      { name: "Amit Verma", role: "Electronics Store, Lucknow", star: 4, time: "2 weeks ago", text: "कस्टमर को WhatsApp पर सीधे PDF बिल भेजना बहुत आसान है। बिना किसी मंथली चार्ज के इतना अच्छा फीचर मिलना कमाल है।" },
       { name: "Vinod Kumar", role: "Wholesale Trader, Kannur", star: 1, time: "3 weeks ago", text: "Chrome blocked installation at first because of unknown source permission. Had to enable 'Allow from this source' in settings.", reply: "Hi Vinod, since this is a direct release outside Play Store, Android asks once for browser install permission. Glad you got it working!" },
+      { name: "Manjunath Shetty", role: "Transport & Fleet, Mangaluru", star: 5, time: "3 weeks ago", text: "ಡ್ರೈವರ್ ಖರ್ಚು ಮತ್ತು ಟ್ರಿಪ್ ಲೆಕ್ಕಗಳನ್ನು ಒಂದೇ ಜಾಗದಲ್ಲಿ ಇಡಲು ತುಂಬಾ ಸಹಾಯವಾಗಿದೆ. ಡೇಟಾ ಸುರಕ್ಷಿತವಾಗಿದೆ." },
       { name: "Muhammed Thaha", role: "Catering & Events, Kollam", star: 5, time: "3 weeks ago", text: "Event advance payments, staff expenses, and balance tracking are crystal clear. Encrypted backup file gives peace of mind." },
-      { name: "Anand Babu", role: "Auto Workshop, Palakkad", star: 3, time: "1 month ago", text: "Runs fast on my Redmi phone. Would be nice to have bulk CSV import for old customer contacts." }
+      { name: "Anand Babu", role: "Auto Workshop, Palakkad", star: 3, time: "1 month ago", text: "Redmi ഫോണിൽ നല്ല സ്പീഡിൽ വർക്ക് ചെയ്യുന്നുണ്ട്. പഴയ കസ്റ്റമർ നമ്പറുകൾ ഒന്നിച്ച് Excel വഴി ഇംപോർട്ട് ചെയ്യാൻ കൂടി പറ്റിയിരുന്നെങ്കിൽ നന്നായിരുന്നു." }
     ];
 
-    const firstNames = ["Rahul", "Sajith", "Niyas", "Anjali", "Praveen", "Safeer", "Vivek", "Meera", "Junaid", "Harish", "Divya", "Salman", "Roshan", "Kavya", "Biju", "Afsal", "Nandana", "Shihab", "Gokul", "Reshma", "Tariq", "Manoj", "Sreelakshmi", "Irshad", "Sandeep"];
+    const regionalQuickNotes5 = [
+      "വളരെ നല്ല ആപ്പ്, ദിവസേനയുള്ള കണക്കുകൾ എഴുതാൻ എളുപ്പമാണ്.",
+      "Very useful for daily shop accounts.",
+      "दुकान का हिसाब रखने के लिए बेहतरीन ऐप है।",
+      "Clean interface and fast Google Sheet sync.",
+      "ವ್ಯಾಪಾರದ ಲೆಕ್ಕಕ್ಕೆ ತುಂಬಾ ಒಳ್ಳೆಯ ಆಪ್.",
+      "ചിട്ടിയും ലോൺ EMI-യും കൃത്യമായി ട്രാക്ക് ചെയ്യാം.",
+      "Best offline ledger app without ads.",
+      "हिसाब-किताब और बिलिंग के लिए बहुत उपयोगी।",
+      "Easy to use in Malayalam and English."
+    ];
+    const regionalQuickNotes4 = [
+      "Good app, simple and clean.",
+      "ഓഫ്‌ലൈൻ ആയി ഉപയോഗിക്കാൻ വളരെ നല്ലതാണ്.",
+      "अच्छा ऐप है, उपयोग करने में आसान।",
+      "Nice UI and easy billing."
+    ];
+
+    const firstNames = ["Rahul", "Sajith", "Niyas", "Anjali", "Praveen", "Safeer", "Vivek", "Meera", "Junaid", "Harish", "Divya", "Salman", "Roshan", "Kavya", "Biju", "Afsal", "Nandana", "Shihab", "Gokul", "Reshma", "Tariq", "Manoj", "Sreelakshmi", "Irshad", "Sandeep", "Ramesh", "Pooja", "Naveen", "chetan", "Ashraf"];
     const lastInit = ["M.", "K.", "P.", "V.", "S.", "R.", "T.", "N.", "A.", "C."];
-    const cities = ["Kochi", "Calicut", "Malappuram", "Thrissur", "Kollam", "Kannur", "Trivandrum", "Palakkad", "Kottayam", "Sharjah", "Abu Dhabi", "Doha", "Bengaluru"];
-    const shortNotes5 = ["Very useful for daily shop accounts.", "Best offline ledger app.", "Clean interface and fast Google Sheet sync.", "Easy to use in Malayalam.", "Chitty and EMI tracker is super helpful."];
-    const shortNotes4 = ["Good app, simple and clean.", "Works well offline.", "Nice UI and easy billing."];
+    const cities = ["Kochi", "Calicut", "Malappuram", "Thrissur", "Kollam", "Kannur", "Trivandrum", "Bengaluru", "Mysuru", "Mumbai", "Delhi", "Coimbatore", "Dubai", "Sharjah"];
 
     let activeFilter = 'all';
     let renderedCount = 0;
@@ -916,38 +1063,43 @@
       return '★'.repeat(n) + '☆'.repeat(5 - n);
     }
 
+    function renderFeaturedCard(r) {
+      const initials = r.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      return `
+        <div class="rev-card">
+          <div class="rev-top">
+            <div class="rev-user">
+              <div class="avatar">${initials}</div>
+              <div>
+                <div>${r.name} <span class="rev-role">• ${r.role}</span></div>
+                <div class="rev-stars">${starsHtml(r.star)}</div>
+              </div>
+            </div>
+            <span style="font-size:0.72rem;color:var(--muted);">${r.time}</span>
+          </div>
+          <p class="rev-text ${r.rtl ? 'rtl' : ''}">${r.text}</p>
+          ${r.reply ? `<div class="dev-reply"><strong>LEDGIX Support</strong>${r.reply}</div>` : ''}
+        </div>`;
+    }
+
     function createReviewCard(idx) {
       if (activeFilter === 'all' && idx < featuredReviews.length) {
-        const r = featuredReviews[idx];
-        const initials = r.name.split(' ').map(w => w[0]).join('').slice(0, 2);
-        return `
-          <div class="rev-card">
-            <div class="rev-top">
-              <div class="rev-user">
-                <div class="avatar">${initials}</div>
-                <div>
-                  <div>${r.name} <span class="rev-role">• ${r.role}</span></div>
-                  <div class="rev-stars">${starsHtml(r.star)}</div>
-                </div>
-              </div>
-              <span style="font-size:0.72rem;color:var(--muted);">${r.time}</span>
-            </div>
-            <p class="rev-text">${r.text}</p>
-            ${r.reply ? `<div class="dev-reply"><strong>LEDGIX Support</strong>${r.reply}</div>` : ''}
-          </div>`;
+        return renderFeaturedCard(featuredReviews[idx]);
       }
 
       const star = getStarForIndex(idx);
-      const fn = firstNames[(idx * 7) % firstNames.length];
+      const fnRaw = firstNames[(idx * 7) % firstNames.length];
+      const fn = fnRaw.charAt(0).toUpperCase() + fnRaw.slice(1);
       const li = lastInit[(idx * 3) % lastInit.length];
       const city = cities[(idx * 5) % cities.length];
       const initials = fn[0] + li[0];
       const daysAgo = Math.min(340, Math.floor(idx / 7) + 2);
       const timeLabel = daysAgo < 30 ? `${daysAgo}d ago` : `${Math.floor(daysAgo / 30)}mo ago`;
 
-      // ~70% are Play Store style "Star-only verified ratings", ~30% have brief comments
       const hasComment = (idx % 4 === 0) && (star === 5 || star === 4);
-      const note = star === 5 ? shortNotes5[idx % shortNotes5.length] : shortNotes4[idx % shortNotes4.length];
+      const note = star === 5
+        ? regionalQuickNotes5[idx % regionalQuickNotes5.length]
+        : regionalQuickNotes4[idx % regionalQuickNotes4.length];
 
       return `
         <div class="rev-card">
@@ -991,26 +1143,10 @@
       document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
 
-      // Show matching featured reviews first when filtering by specific star
       if (filter !== 'all') {
         const matchingFeatured = featuredReviews.filter(r => r.star === filter);
         matchingFeatured.forEach(r => {
-          const initials = r.name.split(' ').map(w => w[0]).join('').slice(0, 2);
-          scrollBox.insertAdjacentHTML('beforeend', `
-            <div class="rev-card">
-              <div class="rev-top">
-                <div class="rev-user">
-                  <div class="avatar">${initials}</div>
-                  <div>
-                    <div>${r.name} <span class="rev-role">• ${r.role}</span></div>
-                    <div class="rev-stars">${starsHtml(r.star)}</div>
-                  </div>
-                </div>
-                <span style="font-size:0.72rem;color:var(--muted);">${r.time}</span>
-              </div>
-              <p class="rev-text">${r.text}</p>
-              ${r.reply ? `<div class="dev-reply"><strong>LEDGIX Support</strong>${r.reply}</div>` : ''}
-            </div>`);
+          scrollBox.insertAdjacentHTML('beforeend', renderFeaturedCard(r));
           renderedCount++;
         });
       }
@@ -1023,7 +1159,6 @@
       }
     });
 
-    // Initial render
     appendBatch();
 
     // Auto-sync version.json
