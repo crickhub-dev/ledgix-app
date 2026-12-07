@@ -1,9 +1,9 @@
 {
-  "versionCode": 22,
-  "versionName": "1.2.7",
-  "apkUrl": "https://github.com/crickhub-dev/ledgix-app/releases/download/v1.2.7/app-release.apk",
-  "apk_download_url": "https://github.com/crickhub-dev/ledgix-app/releases/download/v1.2.7/app-release.apk",
-  "fileSize": "10.2 MB",
-  "releaseNotes": "10 Languages with Arabic RTL, 5 Business Workspaces, Sales Team CRM & Two-Way Google Sheets Sync.",
+  "versionCode": 23,
+  "versionName": "1.2.8",
+  "apkUrl": "https://github.com/crickhub-dev/ledgix-app/releases/download/v1.2.8/app-release.apk",
+  "apk_download_url": "https://github.com/crickhub-dev/ledgix-app/releases/download/v1.2.8/app-release.apk",
+  "fileSize": "10.3 MB",
+  "releaseNotes": "Mandatory Sign-In with instant Admin Master Sync, Multilingual Offline Chat (English, Malayalam, Manglish, Hindi & Hinglish), Critical Ticket Gallery Screenshot Fix, Custom Alarm Ringtones & Khata Customer Trash/Restore.",
   "forceUpdate": false
 }
